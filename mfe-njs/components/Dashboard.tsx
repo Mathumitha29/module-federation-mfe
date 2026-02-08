@@ -3,11 +3,21 @@
 import React from 'react';
 import { UserProfile } from '../types/User';
 
+const defaultUserProfile: UserProfile = {
+  id: 'USR001',
+  firstName: 'Jane',
+  lastName: 'Smith',
+  email: 'jane.smith@example.com',
+  role: 'Product Manager',
+  department: 'Product',
+  joinDate: '2023-03-20',
+};
+
 interface DashboardProps {
-  userProfile: UserProfile;
+  userProfile?: UserProfile;
 }
 
-export default function Dashboard({ userProfile }: DashboardProps) {
+export default function Dashboard({ userProfile = defaultUserProfile }: DashboardProps) {
   return (
     <div style={{ 
       padding: '30px', 

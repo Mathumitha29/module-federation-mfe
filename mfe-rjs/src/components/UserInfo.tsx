@@ -1,11 +1,30 @@
 import React from 'react';
 import { UserInfo } from '../types/User';
 
+const defaultUserInfo: UserInfo = {
+  id: 'USR001',
+  username: 'johndoe',
+  email: 'john.doe@example.com',
+  phone: '+1 (555) 123-4567',
+  address: {
+    street: '123 Main Street',
+    city: 'San Francisco',
+    state: 'CA',
+    zipCode: '94105',
+    country: 'USA',
+  },
+  preferences: {
+    theme: 'light',
+    language: 'English',
+    notifications: true,
+  },
+};
+
 interface UserInfoProps {
-  userInfo: UserInfo;
+  userInfo?: UserInfo;
 }
 
-const UserInfoComponent: React.FC<UserInfoProps> = ({ userInfo }) => {
+const UserInfoComponent: React.FC<UserInfoProps> = ({ userInfo = defaultUserInfo }) => {
   return (
     <div style={{ 
       padding: '30px', 

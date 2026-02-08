@@ -103,6 +103,93 @@ export default function Home() {
           </div>
         </div>
 
+        {/* MFE Home Pages */}
+        <div style={{ 
+          backgroundColor: 'white', 
+          padding: '30px', 
+          borderRadius: '12px',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+          marginBottom: '30px'
+        }}>
+          <h3 style={{ fontSize: '20px', marginBottom: '15px', color: '#333' }}>
+            🏠 MFE Home Components
+          </h3>
+          <p style={{ color: '#666', fontSize: '14px', marginBottom: '20px' }}>
+            Access the Home components from each MFE package:
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+            <Link href="/rjs-home" style={{ textDecoration: 'none' }}>
+              <div style={{
+                backgroundColor: '#f0f9ff',
+                color: '#0070f3',
+                padding: '20px',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                transition: 'transform 0.2s, box-shadow 0.2s',
+                boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+                border: '2px solid #0070f3',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '15px'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.boxShadow = '0 4px 8px rgba(0,112,243,0.2)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+              }}>
+                <div style={{ fontSize: '32px' }}>🔵</div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: '18px', fontWeight: '600', marginBottom: '5px' }}>
+                    React MFE Home
+                  </div>
+                  <div style={{ fontSize: '13px', opacity: '0.8' }}>
+                    Home component from @mfe/rjs with navigation controls
+                  </div>
+                </div>
+                <div style={{ fontSize: '20px' }}>→</div>
+              </div>
+            </Link>
+            
+            <Link href="/njs-home" style={{ textDecoration: 'none' }}>
+              <div style={{
+                backgroundColor: '#f0fdf4',
+                color: '#10b981',
+                padding: '20px',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                transition: 'transform 0.2s, box-shadow 0.2s',
+                boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+                border: '2px solid #10b981',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '15px'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.boxShadow = '0 4px 8px rgba(16,185,129,0.2)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+              }}>
+                <div style={{ fontSize: '32px' }}>🟢</div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: '18px', fontWeight: '600', marginBottom: '5px' }}>
+                    Next.js MFE Home
+                  </div>
+                  <div style={{ fontSize: '13px', opacity: '0.8' }}>
+                    Home component from @mfe/njs with navigation controls
+                  </div>
+                </div>
+                <div style={{ fontSize: '20px' }}>→</div>
+              </div>
+            </Link>
+          </div>
+        </div>
+
         {/* View All Components from Each MFE */}
         <div style={{ 
           backgroundColor: 'white', 

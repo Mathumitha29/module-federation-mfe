@@ -3,11 +3,30 @@
 import React from 'react';
 import { UserInfo } from '../types/User';
 
+const defaultUserInfo: UserInfo = {
+  id: 'USR001',
+  username: 'janesmith',
+  email: 'jane.smith@example.com',
+  phone: '+1 (555) 987-6543',
+  address: {
+    street: '456 Oak Avenue',
+    city: 'Seattle',
+    state: 'WA',
+    zipCode: '98101',
+    country: 'USA',
+  },
+  preferences: {
+    theme: 'light',
+    language: 'English',
+    notifications: true,
+  },
+};
+
 interface UserInfoProps {
-  userInfo: UserInfo;
+  userInfo?: UserInfo;
 }
 
-export default function UserInfoComponent({ userInfo }: UserInfoProps) {
+export default function UserInfoComponent({ userInfo = defaultUserInfo }: UserInfoProps) {
   return (
     <div style={{ 
       padding: '30px', 
