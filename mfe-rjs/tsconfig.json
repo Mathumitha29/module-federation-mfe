@@ -19,6 +19,6 @@
     "allowSyntheticDefaultImports": true,
     "isolatedModules": true
   },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src/index.ts", "src/components/**/*", "src/types/**/*"],
+  "exclude": ["node_modules", "dist", "src/App.tsx", "src/bootstrap.tsx", "src/index.tsx", "src/pages"]
 }
