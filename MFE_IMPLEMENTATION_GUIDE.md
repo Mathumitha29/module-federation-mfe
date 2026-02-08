@@ -140,23 +140,33 @@ Benefits:
 
 ## Technical Implementation
 
-### Webpack Configuration
+### Next.js transpilePackages (No Webpack Config Required!)
 
-The host app's `next.config.ts` enforces a single React instance:
+The host app's `next.config.ts` uses Next.js's native package transpilation:
 
 ```typescript
-webpack: (config) => {
-  config.resolve.alias = {
-    ...config.resolve.alias,
-    'react': path.resolve(__dirname, 'node_modules/react'),
-    'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
-    'react/jsx-runtime': path.resolve(__dirname, 'node_modules/react/jsx-runtime'),
-  };
-  return config;
-}
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
+  // Transpile MFE packages - Next.js handles module resolution natively
+  transpilePackages: ['@mfe/rjs', '@mfe/njs'],
+};
+
+export default nextConfig;
 ```
 
-This prevents the "Cannot read properties of null (reading 'useState')" error.
+**Benefits:**
+- ✅ **No custom webpack configuration** - Next.js handles everything
+- ✅ **Simpler setup** - Just list packages to transpile
+- ✅ **Single React instance** - Next.js automatically resolves React from host app
+- ✅ **Turbopack compatible** - Works with Next.js's new bundler
+- ✅ **Easier to maintain** - Less configuration, fewer moving parts
+
+**How it works:**
+1. Next.js transpiles the listed packages during build
+2. React is automatically resolved from host app's node_modules due to peerDependencies
+3. No manual webpack alias configuration needed
+4. Works with both development and production builds
 
 ### Package Configuration
 
@@ -243,9 +253,11 @@ Main Home (/)
 ### Multiple React Instances Error
 **Error:** `Cannot read properties of null (reading 'useState')`
 
-**Solution:** Ensure webpack aliases are configured in `next.config.ts` and rebuild:
+**Solution:** The `transpilePackages` configuration handles this automatically. If you still encounter this:
+1. Ensure MFE packages only have React in peerDependencies, not dependencies
+2. Clear cache and rebuild:
 ```bash
-cd host-app && rm -rf .next && npm run dev
+cd host-app && rm -rf .next node_modules && npm install && npm run dev
 ```
 
 ### Component Props Undefined
@@ -259,9 +271,19 @@ cd host-app && rm -rf .next && npm run dev
 ### Package Not Found
 **Error:** `Module not found: Can't resolve '@mfe/rjs'`
 
-**Solution:** Reinstall packages:
+**Solution:** Rebuild MFE packages and reinstall in host app:
 ```bash
-cd host-app && npm install
+cd mfe-rjs && npm run build
+cd ../mfe-njs && npm run build
+cd ../host-app && npm install
+```
+
+### Transpile Not Working
+**Error:** Components not rendering or module errors
+
+**Solution:** Verify `transpilePackages` in `next.config.ts`:
+```typescript
+transpilePackages: ['@mfe/rjs', '@mfe/njs']
 ```
 
 ## Key Decisions
@@ -271,7 +293,15 @@ cd host-app && npm install
 1. **Next.js Compatibility:** Module Federation plugin doesn't fully support Next.js 15+
 2. **Simpler Architecture:** No remote/host webpack configuration complexity
 3. **Better DX:** Type safety, easier debugging, familiar npm workflow
-4. **Single React Instance:** Webpack aliases prevent React duplication
+4. **Single React Instance:** Native Next.js transpilePackages handles resolution automatically
+
+### Why transpilePackages Instead of Custom Webpack?
+
+1. **Native Next.js Feature:** Built-in support, no custom webpack configuration needed
+2. **Less Complexity:** Simple declarative configuration vs complex webpack aliases
+3. **Future-Proof:** Compatible with Turbopack (Next.js's new bundler)
+4. **Automatic Resolution:** Next.js handles React deduplication natively
+5. **Easier Maintenance:** Less code to maintain, fewer breaking changes
 
 ### Why Local Packages Instead of Published Packages?
 
