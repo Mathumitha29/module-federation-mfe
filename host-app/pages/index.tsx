@@ -83,6 +83,7 @@ export default function Home() {
           padding: '30px', 
           borderRadius: '12px',
           boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+          marginBottom: '30px'
         }}>
           <h3 style={{ fontSize: '20px', marginBottom: '15px', color: '#333' }}>
             📦 MFE Packages
@@ -99,6 +100,74 @@ export default function Home() {
               <strong style={{ color: '#10b981' }}>@mfe/njs</strong>
               <p style={{ fontSize: '12px', color: '#666', margin: '5px 0 0 0' }}>Next.js Components Package</p>
             </div>
+          </div>
+        </div>
+
+        {/* View All Components from Each MFE */}
+        <div style={{ 
+          backgroundColor: 'white', 
+          padding: '30px', 
+          borderRadius: '12px',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+        }}>
+          <h3 style={{ fontSize: '20px', marginBottom: '15px', color: '#333' }}>
+            🚀 View All MFE Components
+          </h3>
+          <p style={{ color: '#666', fontSize: '14px', marginBottom: '20px' }}>
+            Explore all components from each micro-frontend package:
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+            <Link href="/mfe-rjs" style={{ textDecoration: 'none' }}>
+              <div style={{
+                backgroundColor: '#0070f3',
+                color: 'white',
+                padding: '25px',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                transition: 'transform 0.2s, box-shadow 0.2s',
+                boxShadow: '0 2px 4px rgba(0,112,243,0.3)',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-3px)';
+                e.currentTarget.style.boxShadow = '0 6px 12px rgba(0,112,243,0.4)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,112,243,0.3)';
+              }}>
+                <div style={{ fontSize: '32px', marginBottom: '10px' }}>🔵</div>
+                <div style={{ fontSize: '16px', fontWeight: '600' }}>View MFE-RJS</div>
+                <div style={{ fontSize: '12px', opacity: '0.9', marginTop: '5px' }}>
+                  All React Components
+                </div>
+              </div>
+            </Link>
+
+            <Link href="/mfe-njs" style={{ textDecoration: 'none' }}>
+              <div style={{
+                backgroundColor: '#10b981',
+                color: 'white',
+                padding: '25px',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                transition: 'transform 0.2s, box-shadow 0.2s',
+                boxShadow: '0 2px 4px rgba(16,185,129,0.3)',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-3px)';
+                e.currentTarget.style.boxShadow = '0 6px 12px rgba(16,185,129,0.4)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 2px 4px rgba(16,185,129,0.3)';
+              }}>
+                <div style={{ fontSize: '32px', marginBottom: '10px' }}>🟢</div>
+                <div style={{ fontSize: '16px', fontWeight: '600' }}>View MFE-NJS</div>
+                <div style={{ fontSize: '12px', opacity: '0.9', marginTop: '5px' }}>
+                  All Next.js Components
+                </div>
+              </div>
+            </Link>
           </div>
         </div>
       </div>
