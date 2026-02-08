@@ -1,24 +1,26 @@
 {
-  "name": "mfe-njs",
+  "name": "@mfe/njs",
   "version": "1.0.0",
-  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "dev": "NEXT_PRIVATE_LOCAL_WEBPACK=true next dev -p 3002",
-    "build": "NEXT_PRIVATE_LOCAL_WEBPACK=true next build",
-    "start": "next start -p 3002",
-    "lint": "next lint"
+    "build": "tsc"
   },
-  "dependencies": {
+  "peerDependencies": {
     "next": "^15.5.12",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@module-federation/nextjs-mf": "^8.8.55",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.1",
     "@types/react-dom": "^19.0.2",
     "typescript": "^5.7.2",
-    "webpack": "^5.97.1"
+    "next": "^15.5.12",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

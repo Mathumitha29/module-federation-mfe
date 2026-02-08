@@ -1,0 +1,7 @@
+// Export all components from mfe-rjs package
+export { default as Button } from './components/Button';
+export { default as Dashboard } from './components/Dashboard';
+export { default as UserInfoComponent } from './components/UserInfo';
+
+// Export types
+export type { UserProfile, UserInfo } from './types/User';

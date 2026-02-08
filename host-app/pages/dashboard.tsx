@@ -1,17 +1,8 @@
-import dynamic from 'next/dynamic';
-import { Suspense, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { UserProfile } from '../types/User';
-
-const DashboardRJS = dynamic(() => import('mfeRjs/Dashboard'), {
-  ssr: false,
-  loading: () => <div style={{ padding: '30px', textAlign: 'center' }}>Loading React Dashboard...</div>,
-});
-
-const DashboardNJS = dynamic(() => import('mfeNjs/Dashboard'), {
-  ssr: false,
-  loading: () => <div style={{ padding: '30px', textAlign: 'center' }}>Loading Next.js Dashboard...</div>,
-});
+import { Dashboard as DashboardRJS } from '@mfe/rjs';
+import { Dashboard as DashboardNJS } from '@mfe/njs';
 
 // Mock user data from host application
 const userProfile: UserProfile = {
@@ -145,15 +136,11 @@ export default function DashboardPage() {
         
         <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '30px' }}>
           {(selectedMFE === 'rjs' || selectedMFE === 'both') && (
-            <Suspense fallback={<div>Loading React Dashboard...</div>}>
-              <DashboardRJS userProfile={userProfile} />
-            </Suspense>
+            <DashboardRJS userProfile={userProfile} />
           )}
 
           {(selectedMFE === 'njs' || selectedMFE === 'both') && (
-            <Suspense fallback={<div>Loading Next.js Dashboard...</div>}>
-              <DashboardNJS userProfile={userProfile} />
-            </Suspense>
+            <DashboardNJS userProfile={userProfile} />
           )}
         </div>
       </div>
