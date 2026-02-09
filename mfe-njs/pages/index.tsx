@@ -1,6 +1,64 @@
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
+
+interface HostCookies {
+  userId: string;
+  sessionToken: string;
+  userName: string;
+  userRole: string;
+  timestamp: string;
+  lastUpdated: string;
+}
 
 export default function Home() {
+  const [cookies, setCookies] = useState<HostCookies | null>(null);
+  const [isInIframe, setIsInIframe] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+  const [lastUpdate, setLastUpdate] = useState<string>('');
+
+  const requestCookieRefresh = () => {
+    if (window.parent !== window) {
+      window.parent.postMessage(
+        { type: 'REQUEST_COOKIES_REFRESH' },
+        'http://localhost:3000'
+      );
+    }
+  };
+
+  useEffect(() => {
+    const inIframe = window.parent !== window;
+    setIsInIframe(inIframe);
+    setIsMounted(true);
+
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin !== 'http://localhost:3000') return;
+
+      if (event.data && event.data.type === 'HOST_COOKIES') {
+        const receivedCookies = event.data.data;
+        
+        sessionStorage.setItem('hostCookies', JSON.stringify(receivedCookies));
+        
+        Object.entries(receivedCookies).forEach(([key, value]) => {
+          sessionStorage.setItem(`host_${key}`, String(value));
+        });
+
+        setCookies(receivedCookies);
+        setLastUpdate(new Date().toLocaleTimeString());
+      }
+    };
+
+    window.addEventListener('message', handleMessage);
+
+    const existingCookies = sessionStorage.getItem('hostCookies');
+    if (existingCookies) {
+      setCookies(JSON.parse(existingCookies));
+    }
+
+    return () => {
+      window.removeEventListener('message', handleMessage);
+    };
+  }, []);
+
   return (
     <main style={{ 
       padding: '50px', 
@@ -76,6 +134,90 @@ export default function Home() {
               </p>
             </div>
           </Link>
+        </div>
+
+        {/* Cookie Display Section - Always Visible */}
+        <div style={{ 
+          backgroundColor: cookies ? '#dcfce7' : '#fef3c7', 
+          padding: '20px', 
+          borderRadius: '12px',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+          border: cookies ? '2px solid #22c55e' : '2px solid #fbbf24',
+          marginBottom: '20px',
+          textAlign: 'left'
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
+            <h3 style={{ fontSize: '18px', color: cookies ? '#15803d' : '#92400e', margin: 0, fontWeight: '600' }}>
+              🍪 {cookies ? 'Cookies from Host App' : 'Waiting for Host Cookies...'}
+            </h3>
+            {isInIframe && cookies && (
+              <button
+                onClick={requestCookieRefresh}
+                style={{
+                  backgroundColor: '#10b981',
+                  color: 'white',
+                  border: 'none',
+                  padding: '6px 12px',
+                  borderRadius: '6px',
+                  cursor: 'pointer',
+                  fontSize: '12px',
+                  fontWeight: '600'
+                }}
+              >
+                🔄 Refresh Cookies
+              </button>
+            )}
+          </div>
+          {lastUpdate && (
+            <p style={{ fontSize: '11px', color: '#059669', margin: '0 0 10px 0', textAlign: 'center' }}>
+              Last updated: {lastUpdate}
+            </p>
+          )}
+          {cookies ? (
+            <div style={{ 
+              backgroundColor: 'white', 
+              padding: '15px', 
+              borderRadius: '8px',
+              fontSize: '14px',
+              fontFamily: 'monospace',
+              border: '1px solid #d1fae5'
+            }}>
+              {Object.entries(cookies).map(([key, value]) => (
+                <div key={key} style={{ 
+                  marginBottom: '10px',
+                  padding: '8px',
+                  backgroundColor: '#f0fdf4',
+                  borderRadius: '4px',
+                  borderLeft: '3px solid #22c55e'
+                }}>
+                  <span style={{ color: '#15803d', fontWeight: 'bold', fontSize: '13px' }}>{key}:</span>
+                  <br />
+                  <span style={{ color: '#374151', marginLeft: '10px', wordBreak: 'break-all' }}>{String(value)}</span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div style={{ 
+              backgroundColor: 'white', 
+              padding: '15px', 
+              borderRadius: '8px',
+              fontSize: '13px',
+              color: '#92400e',
+              textAlign: 'center',
+              border: '1px solid #fef3c7'
+            }}>
+              {isMounted && (
+                <p style={{ margin: 0 }}>
+                  {isInIframe 
+                    ? '⏳ Loading cookies from host application...'
+                    : 'ℹ️ This page is running standalone. Open via host app to receive cookies.'}
+                </p>
+              )}
+              {!isMounted && (
+                <p style={{ margin: 0 }}>⏳ Initializing...</p>
+              )}
+            </div>
+          )}
         </div>
 
         <div style={{ 

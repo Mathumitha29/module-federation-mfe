@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import dynamic from 'next/dynamic';
 
 function RjsHomeContent() {
   const [iframeHeight, setIframeHeight] = useState('100vh');
+  const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const handleBackToHost = () => {
     window.location.href = '/';
@@ -17,6 +18,54 @@ function RjsHomeContent() {
     window.addEventListener('resize', updateHeight);
     
     return () => window.removeEventListener('resize', updateHeight);
+  }, []);
+
+  const getLatestCookies = () => {
+    return {
+      userId: 'user-rjs-12345',
+      sessionToken: `token-${Math.random().toString(36).substr(2, 9)}`,
+      userName: 'John Doe',
+      userRole: 'admin',
+      timestamp: new Date().toISOString(),
+      lastUpdated: new Date().toLocaleTimeString()
+    };
+  };
+
+  useEffect(() => {
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+
+    const sendCookies = () => {
+      const hostCookies = getLatestCookies();
+
+      if (iframe.contentWindow) {
+        iframe.contentWindow.postMessage(
+          { type: 'HOST_COOKIES', data: hostCookies },
+          'http://localhost:3001'
+        );
+      }
+    };
+
+    const handleIframeLoad = () => {
+      setTimeout(sendCookies, 100);
+      setTimeout(sendCookies, 500);
+    };
+
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin !== 'http://localhost:3001') return;
+      
+      if (event.data.type === 'REQUEST_COOKIES_REFRESH') {
+        sendCookies();
+      }
+    };
+
+    iframe.addEventListener('load', handleIframeLoad);
+    window.addEventListener('message', handleMessage);
+    
+    return () => {
+      iframe.removeEventListener('load', handleIframeLoad);
+      window.removeEventListener('message', handleMessage);
+    };
   }, []);
 
   return (
@@ -68,6 +117,7 @@ function RjsHomeContent() {
       </div>
       
       <iframe
+        ref={iframeRef}
         src="http://localhost:3001"
         style={{
           width: '100%',
