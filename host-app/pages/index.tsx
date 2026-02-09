@@ -98,11 +98,11 @@ export default function Home() {
           <div style={{ display: 'flex', gap: '20px', justifyContent: 'center' }}>
             <div style={{ padding: '15px 25px', backgroundColor: '#f0f9ff', borderRadius: '8px', border: '2px solid #0070f3' }}>
               <strong style={{ color: '#0070f3' }}>MFE-RJS</strong>
-              <p style={{ fontSize: '12px', color: '#666', margin: '5px 0 0 0' }}>React App (Port 3001)</p>
+              <p style={{ fontSize: '12px', color: '#666', margin: '5px 0 0 0' }}>React App (via :3000/mfe-rjs)</p>
             </div>
             <div style={{ padding: '15px 25px', backgroundColor: '#f0fdf4', borderRadius: '8px', border: '2px solid #10b981' }}>
               <strong style={{ color: '#10b981' }}>MFE-NJS</strong>
-              <p style={{ fontSize: '12px', color: '#666', margin: '5px 0 0 0' }}>Next.js App (Port 3002)</p>
+              <p style={{ fontSize: '12px', color: '#666', margin: '5px 0 0 0' }}>Next.js App (via :3000/mfe-njs)</p>
             </div>
           </div>
         </div>
@@ -118,12 +118,12 @@ export default function Home() {
             🚀 Open Full MFE Applications
           </h3>
           <p style={{ color: '#666', fontSize: '14px', marginBottom: '20px' }}>
-            Click to navigate to the standalone MFE applications:
+            Click to navigate to the MFE applications (same origin - localhost:3000):
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
-            <button
-              onClick={() => handleRedirect('http://localhost:3001')}
-              style={{
+            <Link href="/rjs-home" style={{ textDecoration: 'none' }}>
+              <button
+                style={{
                 backgroundColor: '#0070f3',
                 color: 'white',
                 padding: '25px',
@@ -145,15 +145,16 @@ export default function Home() {
               }}
             >
               <div style={{ fontSize: '32px', marginBottom: '10px' }}>🔵</div>
-              <div>Open MFE-RJS</div>
-              <div style={{ fontSize: '12px', opacity: '0.9', marginTop: '5px' }}>
-                React Application
-              </div>
-            </button>
+                <div>Open MFE-RJS</div>
+                <div style={{ fontSize: '12px', opacity: '0.9', marginTop: '5px' }}>
+                  React Application
+                </div>
+              </button>
+            </Link>
 
-            <button
-              onClick={() => handleRedirect('http://localhost:3002')}
-              style={{
+            <Link href="/njs-home" style={{ textDecoration: 'none' }}>
+              <button
+                style={{
                 backgroundColor: '#10b981',
                 color: 'white',
                 padding: '25px',
@@ -175,11 +176,12 @@ export default function Home() {
               }}
             >
               <div style={{ fontSize: '32px', marginBottom: '10px' }}>🟢</div>
-              <div>Open MFE-NJS</div>
-              <div style={{ fontSize: '12px', opacity: '0.9', marginTop: '5px' }}>
-                Next.js Application
-              </div>
-            </button>
+                <div>Open MFE-NJS</div>
+                <div style={{ fontSize: '12px', opacity: '0.9', marginTop: '5px' }}>
+                  Next.js Application
+                </div>
+              </button>
+            </Link>
           </div>
         </div>
       </div>

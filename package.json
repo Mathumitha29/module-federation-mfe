@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "@module-federation/nextjs-mf": "^8.8.55",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.3"
+  }
+}

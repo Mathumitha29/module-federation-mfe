@@ -18,7 +18,7 @@ module.exports = (env, argv) => {
       historyApiFallback: true,
     },
     output: {
-      publicPath: 'http://localhost:3001/',
+      publicPath: 'auto',
       clean: true,
     },
     resolve: {
