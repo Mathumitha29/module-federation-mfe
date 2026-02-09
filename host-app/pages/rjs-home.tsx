@@ -4,6 +4,11 @@ import { useRouter } from 'next/router';
 export default function RjsHome() {
   const router = useRouter();
   const [iframeHeight, setIframeHeight] = useState('100vh');
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const updateHeight = () => {
@@ -41,7 +46,7 @@ export default function RjsHome() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
           <button
-            onClick={() => router.push('/')}
+            onClick={() => mounted && router.push('/')}
             style={{
               backgroundColor: 'white',
               color: '#0070f3',
