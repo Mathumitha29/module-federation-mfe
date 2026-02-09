@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 
-export default function NjsHome() {
-  const router = useRouter();
+function NjsHomeContent() {
   const [iframeHeight, setIframeHeight] = useState('100vh');
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const handleBackToHost = () => {
+    window.location.href = '/';
+  };
 
   useEffect(() => {
     const updateHeight = () => {
@@ -46,7 +44,7 @@ export default function NjsHome() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
           <button
-            onClick={() => mounted && router.push('/')}
+            onClick={handleBackToHost}
             style={{
               backgroundColor: 'white',
               color: '#10b981',
@@ -83,3 +81,7 @@ export default function NjsHome() {
     </div>
   );
 }
+
+export default dynamic(() => Promise.resolve(NjsHomeContent), {
+  ssr: false,
+});
