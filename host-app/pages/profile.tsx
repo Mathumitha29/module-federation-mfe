@@ -1,17 +1,8 @@
-import dynamic from 'next/dynamic';
-import { Suspense, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { UserInfo } from '../types/User';
-
-const UserInfoRJS = dynamic(() => import('mfeRjs/UserInfo'), {
-  ssr: false,
-  loading: () => <div style={{ padding: '30px', textAlign: 'center' }}>Loading React User Info...</div>,
-});
-
-const UserInfoNJS = dynamic(() => import('mfeNjs/UserInfo'), {
-  ssr: false,
-  loading: () => <div style={{ padding: '30px', textAlign: 'center' }}>Loading Next.js User Info...</div>,
-});
+import { UserInfoComponent as UserInfoRJS } from '@mfe/rjs';
+import { UserInfoComponent as UserInfoNJS } from '@mfe/njs';
 
 // Mock user data from host application
 const userInfo: UserInfo = {
@@ -154,15 +145,11 @@ export default function ProfilePage() {
         
         <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '30px' }}>
           {(selectedMFE === 'rjs' || selectedMFE === 'both') && (
-            <Suspense fallback={<div>Loading React User Info...</div>}>
-              <UserInfoRJS userInfo={userInfo} />
-            </Suspense>
+            <UserInfoRJS userInfo={userInfo} />
           )}
 
           {(selectedMFE === 'njs' || selectedMFE === 'both') && (
-            <Suspense fallback={<div>Loading Next.js User Info...</div>}>
-              <UserInfoNJS userInfo={userInfo} />
-            </Suspense>
+            <UserInfoNJS userInfo={userInfo} />
           )}
         </div>
       </div>

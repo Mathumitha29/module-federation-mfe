@@ -1,11 +1,21 @@
 import React from 'react';
 import { UserProfile } from '../types/User';
 
+const defaultUserProfile: UserProfile = {
+  id: 'USR001',
+  firstName: 'John',
+  lastName: 'Doe',
+  email: 'john.doe@example.com',
+  role: 'Senior Developer',
+  department: 'Engineering',
+  joinDate: '2023-01-15',
+};
+
 interface DashboardProps {
-  userProfile: UserProfile;
+  userProfile?: UserProfile;
 }
 
-const Dashboard: React.FC<DashboardProps> = ({ userProfile }) => {
+const Dashboard: React.FC<DashboardProps> = ({ userProfile = defaultUserProfile }) => {
   return (
     <div style={{ 
       padding: '30px', 
